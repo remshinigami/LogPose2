@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Container, Section, Card, CardContent, CardHeader } from '@/components/layout/Container';
 import { useApp } from '@/app/providers';
 import { getTranslation, formatDate, Locale } from '@/lib/i18n';
@@ -142,6 +143,7 @@ export default function AdminPage() {
     }
   };
 
+  // Access denied view
   if (!user || user.role !== 'admin') {
     return (
       <Container>
@@ -158,6 +160,7 @@ export default function AdminPage() {
     );
   }
 
+  // Admin content
   return (
     <div className="min-h-screen">
       <Section>
@@ -273,7 +276,7 @@ export default function AdminPage() {
                               </div>
                             </td>
                             <td className="p-4">
-                              <span className={cn('px-2 py-1 rounded-full text-xs font-medium', getRoleBadgeColor(u.role))}>
+                              <span className={`px-2 py-1 rounded-full text-xs font-medium ${getRoleBadgeColor(u.role)}`}>
                                 {getRoleDisplayName(u.role)}
                               </span>
                             </td>
@@ -320,7 +323,8 @@ export default function AdminPage() {
                                   </button>
                                 )}
                               </div>
-                            </td                          </tr>
+                            </td>
+                          </tr>
                         ))
                       )}
                     </tbody>

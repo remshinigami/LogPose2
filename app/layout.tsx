@@ -61,11 +61,11 @@ export default function RootLayout({
       </head>
       <body className="font-sans min-h-screen flex flex-col">
         <AppProvider>
-          <Navbar locale="en" user={null} onLanguageChange={() => {}} />
+          <Navbar />
           <main className="flex-1 pt-16">
             {children}
           </main>
-          <Footer locale="en" />
+          <Footer />
         </AppProvider>
       </body>
     </html>

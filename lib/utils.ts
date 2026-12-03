@@ -59,6 +59,17 @@ export function getRoleDisplayName(role: string): string {
   return names[role] || role;
 }
 
+export function getRoleColor(role: string): string {
+  const colors: Record<string, string> = {
+    user: '#1E90FF',
+    pirate: '#FF8C00',
+    marine: '#00CED1',
+    dasher: '#FFD700',
+    admin: '#FF4500',
+  };
+  return colors[role] || colors.user;
+}
+
 export function getMaxFileSize(role: string): number {
   switch (role) {
     case 'marine': return 15 * 1024 * 1024;

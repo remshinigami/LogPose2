@@ -1,5 +1,5 @@
 // Torrent Generation Web Worker
-// Uses @webtorrent/create-torrent for client-side torrent creation
+// Uses create-torrent for client-side torrent creation
 
 let createTorrent: any = null;
 
@@ -7,8 +7,8 @@ let createTorrent: any = null;
 async function loadCreateTorrent() {
   if (createTorrent) return createTorrent;
 
-  // Dynamic import for the browser
-  const module = await import('https://cdn.jsdelivr.net/npm/@webtorrent/create-torrent@2.0.0/+esm');
+  // Dynamic import for the browser using esm.sh
+  const module = await import('https://esm.sh/create-torrent@5.0.0');
   createTorrent = module.default || module;
   return createTorrent;
 }
@@ -42,7 +42,7 @@ self.onmessage = async function(e) {
       const torrentOptions = {
         name: fileData.name,
         pieceLength: options.pieceLength || 1024 * 1024 * 16, // 16MB pieces for large files
-        announceList: [trackerUrls],
+        announce: trackerUrls,
         comment: 'Created by LogPose',
         createdBy: 'LogPose Index',
       };

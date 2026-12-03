@@ -1,4 +1,4 @@
-import { D1Database } from "@cloudflare/workers-types";
+import { D1Database, R2Bucket } from "@cloudflare/workers-types";
 
 export interface Env {
   DB: D1Database;
@@ -112,6 +112,7 @@ export interface Follow {
 export interface IPLog {
   id: number;
   user_id: number;
+  username?: string;
   ip_address: string;
   action: string;
   details: string | null;
@@ -198,12 +199,12 @@ export async function getIPLogs(db: D1Database, limit = 100): Promise<IPLog[]> {
   const result = await db.prepare(
     "SELECT il.*, u.username FROM ip_logs il JOIN users u ON il.user_id = u.id ORDER BY il.created_at DESC LIMIT ?"
   ).bind(limit).all();
-  return result.results as IPLog[];
+  return result.results as unknown as unknown as IPLog[];
 }
 
 export async function getAllUsers(db: D1Database): Promise<User[]> {
   const result = await db.prepare("SELECT * FROM users ORDER BY created_at DESC").all();
-  return result.results as User[];
+  return result.results as unknown as User[];
 }
 
 export async function getIndexEntries(db: D1Database, letter?: string): Promise<IndexEntry[]> {
@@ -211,10 +212,10 @@ export async function getIndexEntries(db: D1Database, letter?: string): Promise<
   if (letter) {
     query += " WHERE ie.letter = ?";
     const result = await db.prepare(query + " ORDER BY ie.created_at DESC").bind(letter).all();
-    return result.results as IndexEntry[];
+    return result.results as unknown as IndexEntry[];
   }
   const result = await db.prepare(query + " ORDER BY ie.letter, ie.created_at DESC").all();
-  return result.results as IndexEntry[];
+  return result.results as unknown as IndexEntry[];
 }
 
 export async function createIndexEntry(
@@ -230,7 +231,7 @@ export async function createIndexEntry(
 
 export async function getForumCategories(db: D1Database): Promise<ForumCategory[]> {
   const result = await db.prepare("SELECT * FROM forum_categories ORDER BY display_order").all();
-  return result.results as ForumCategory[];
+  return result.results as unknown as ForumCategory[];
 }
 
 export async function getForumThreads(db: D1Database, categoryId: number, limit = 50, offset = 0): Promise<ForumThread[]> {
@@ -242,7 +243,7 @@ export async function getForumThreads(db: D1Database, categoryId: number, limit 
      ORDER BY ft.is_pinned DESC, ft.last_reply_at DESC NULLS LAST, ft.created_at DESC
      LIMIT ? OFFSET ?`
   ).bind(categoryId, limit, offset).all();
-  return result.results as ForumThread[];
+  return result.results as unknown as ForumThread[];
 }
 
 export async function getForumThread(db: D1Database, id: number): Promise<(ForumThread & { author_name: string; author_color: string; author_role: string }) | null> {
@@ -289,7 +290,7 @@ export async function getForumComments(db: D1Database, threadId: number): Promis
      WHERE fc.thread_id = ? AND fc.is_deleted = 0
      ORDER BY fc.created_at ASC`
   ).bind(threadId).all();
-  return result.results as (ForumComment & { author_name: string; author_color: string; author_role: string; author_avatar: string | null })[];
+  return result.results as unknown as (ForumComment & { author_name: string; author_color: string; author_role: string; author_avatar: string | null })[];
 }
 
 export async function createForumComment(
@@ -330,13 +331,13 @@ export async function getForumAttachments(db: D1Database, threadId?: number, com
     const result = await db.prepare(
       "SELECT * FROM forum_attachments WHERE thread_id = ? ORDER BY created_at DESC"
     ).bind(threadId).all();
-    return result.results as ForumAttachment[];
+    return result.results as unknown as ForumAttachment[];
   }
   if (commentId) {
     const result = await db.prepare(
       "SELECT * FROM forum_attachments WHERE comment_id = ? ORDER BY created_at DESC"
     ).bind(commentId).all();
-    return result.results as ForumAttachment[];
+    return result.results as unknown as ForumAttachment[];
   }
   return [];
 }
@@ -372,7 +373,7 @@ export async function getReputationVotes(db: D1Database, toUserId: number): Prom
   const result = await db.prepare(
     "SELECT * FROM reputation_votes WHERE to_user_id = ? ORDER BY created_at DESC"
   ).bind(toUserId).all();
-  return result.results as ReputationVote[];
+  return result.results as unknown as ReputationVote[];
 }
 
 export async function followUser(db: D1Database, followerId: number, followingId: number): Promise<boolean> {
@@ -405,7 +406,7 @@ export async function getFollowers(db: D1Database, userId: number): Promise<User
      WHERE f.following_id = ?
      ORDER BY f.created_at DESC`
   ).bind(userId).all();
-  return result.results as User[];
+  return result.results as unknown as User[];
 }
 
 export async function getFollowing(db: D1Database, userId: number): Promise<User[]> {
@@ -415,7 +416,7 @@ export async function getFollowing(db: D1Database, userId: number): Promise<User
      WHERE f.follower_id = ?
      ORDER BY f.created_at DESC`
   ).bind(userId).all();
-  return result.results as User[];
+  return result.results as unknown as User[];
 }
 
 export async function isFollowing(db: D1Database, followerId: number, followingId: number): Promise<boolean> {

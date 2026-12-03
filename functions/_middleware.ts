@@ -1,5 +1,9 @@
 import { verifyToken } from '../lib/auth';
 
+// Type declarations for Cloudflare Workers
+interface D1Database {}
+interface R2Bucket {}
+
 export async function onRequest(context: { request: Request; env: Env; next: () => Promise<Response> }) {
   const { request, env, next } = context;
 

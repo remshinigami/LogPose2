@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Container, Card, CardContent, CardHeader } from '@/components/layout/Container';
 import { useApp } from '@/app/providers';
@@ -192,7 +193,7 @@ export default function EditProfilePage() {
                   className="hidden"
                   disabled={avatarUploading || saving}
                 />
-                <label htmlFor="avatar-upload" className="btn-secondary cursor-pointer" disabled={avatarUploading || saving}>
+                <label htmlFor="avatar-upload" className="btn-secondary cursor-pointer" style={{ pointerEvents: avatarUploading || saving ? 'none' : 'auto', opacity: avatarUploading || saving ? 0.5 : 1 }}>
                   {avatarUploading ? 'Uploading...' : 'Choose Avatar'}
                 </label>
                 <p className="text-sm text-clay-dark/60 mt-2">
@@ -232,7 +233,7 @@ export default function EditProfilePage() {
                   className="hidden"
                   disabled={bannerUploading || saving}
                 />
-                <label htmlFor="banner-upload" className="btn-secondary cursor-pointer" disabled={bannerUploading || saving}>
+                <label htmlFor="banner-upload" className="btn-secondary cursor-pointer" style={{ pointerEvents: bannerUploading || saving ? 'none' : 'auto', opacity: bannerUploading || saving ? 0.5 : 1 }}>
                   {bannerUploading ? 'Uploading...' : 'Choose Banner'}
                 </label>
                 <p className="text-sm text-clay-dark/60 mt-2">

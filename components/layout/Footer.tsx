@@ -2,14 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { getTranslation, Locale } from '@/lib/i18n';
+import { useApp } from '@/app/providers';
+import { getTranslation, Locale, locales, localeLabels } from '@/lib/i18n';
 
-interface FooterProps {
-  locale: Locale;
-}
-
-export function Footer({ locale }: FooterProps) {
-  const t = (key: string) => getTranslation(locale, key);
+export function Footer() {
+  const { locale, t, setLocale } = useApp();
 
   return (
     <footer className="bg-clay border-t border-clay-dark shadow-clay-deep mt-auto">
@@ -67,12 +64,14 @@ export function Footer({ locale }: FooterProps) {
             <span className="text-clay-dark text-sm">{t('common.language')}: </span>
             <select
               defaultValue={locale}
-              onChange={(e) => window.location.href = `/?lang=${e.target.value}`}
+              onChange={(e) => {
+                setLocale(e.target.value as Locale);
+              }}
               className="bg-clay-dark border border-clay-dark rounded-clay-sm px-3 py-1 text-clay-dark text-sm focus:outline-none focus:ring-2 focus:ring-ocean"
             >
-              <option value="en">English</option>
-              <option value="it">Italiano</option>
-              <option value="de">Deutsch</option>
+              {locales.map((loc) => (
+                <option key={loc} value={loc}>{localeLabels[loc]}</option>
+              ))}
             </select>
           </div>
         </div>

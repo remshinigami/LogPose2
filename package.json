@@ -13,26 +13,27 @@
     "cf:deploy": "wrangler pages deploy .vercel/output/static --project-name=logpose"
   },
   "dependencies": {
-    "next": "15.0.0",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
-    "@webtorrent/create-torrent": "^2.0.0",
     "bcryptjs": "^2.4.3",
-    "jose": "^5.9.0",
-    "zod": "^3.23.0",
     "clsx": "^2.1.0",
-    "tailwind-merge": "^2.5.0"
+    "create-torrent": "^5.0.0",
+    "jose": "^5.9.0",
+    "next": "15.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwind-merge": "^2.5.0",
+    "zod": "^3.23.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
+    "@cloudflare/next-on-pages": "^1.13.0",
+    "@cloudflare/workers-types": "^5.20261201.1",
     "@types/bcryptjs": "^2.4.6",
-    "typescript": "^5.6.0",
-    "tailwindcss": "^3.4.0",
-    "postcss": "^8.4.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.0",
-    "wrangler": "^3.80.0",
-    "@cloudflare/next-on-pages": "^1.13.0"
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^3.80.0"
   }
 }

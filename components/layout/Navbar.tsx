@@ -4,30 +4,17 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { getTranslation, Locale } from '@/lib/i18n';
-import { cn } from '@/lib/utils';
-
-interface NavbarProps {
-  locale: Locale;
-  user: {
-    id: number;
-    username: string;
-    role: string;
-    name_color: string;
-    avatar_url: string | null;
-    reputation: number;
-  } | null;
-  onLanguageChange: (locale: Locale) => void;
-}
+import { cn, getRoleBadgeColor, canUploadToIndex } from '@/lib/utils';
+import { useApp } from '@/app/providers';
 
 const locales: Locale[] = ['en', 'it', 'de'];
 const localeLabels: Record<Locale, string> = { en: 'EN', it: 'IT', de: 'DE' };
 
-export function Navbar({ locale, user, onLanguageChange }: NavbarProps) {
+export function Navbar() {
   const pathname = usePathname();
+  const { locale, user, t, setLocale } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-
-  const t = (key: string) => getTranslation(locale, key);
 
   const navItems = [
     { href: '/', label: t('nav.home') },
@@ -119,7 +106,7 @@ export function Navbar({ locale, user, onLanguageChange }: NavbarProps) {
                     {item.label}
                   </Link>
                 ))}
-              </>
+              </div>
             )}
 
             {/* Language Selector */}
@@ -141,7 +128,7 @@ export function Navbar({ locale, user, onLanguageChange }: NavbarProps) {
                     <button
                       key={loc}
                       onClick={() => {
-                        onLanguageChange(loc);
+                        setLocale(loc);
                         setDropdownOpen(false);
                       }}
                       className={cn(
@@ -256,7 +243,7 @@ export function Navbar({ locale, user, onLanguageChange }: NavbarProps) {
               ))}
 
               {user ? (
-                <>
+                <div>
                   {userNavItems.map((item) => (
                     <Link
                       key={item.href}
@@ -313,7 +300,7 @@ export function Navbar({ locale, user, onLanguageChange }: NavbarProps) {
                   >
                     {t('nav.logout')}
                   </button>
-                </>
+                </div>
               ) : (
                 <div className="flex flex-col space-y-2 pt-2 border-t border-clay-dark">
                   <Link
@@ -334,12 +321,8 @@ export function Navbar({ locale, user, onLanguageChange }: NavbarProps) {
               )}
             </div>
           </div>
-        )}
+        </div>
       </div>
     </nav>
   );
-}
-
-function canUploadToIndex(role: string): boolean {
-  return role === 'admin' || role === 'dasher';
 }

@@ -2,6 +2,7 @@ export type Locale = 'en' | 'it' | 'de';
 
 export const locales: Locale[] = ['en', 'it', 'de'];
 export const defaultLocale: Locale = 'en';
+export const localeLabels: Record<Locale, string> = { en: 'EN', it: 'IT', de: 'DE' };
 
 export const translations: Record<Locale, Record<string, string>> = {
   en: {

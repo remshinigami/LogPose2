@@ -33,13 +33,13 @@ export function Section({ children, className }: { children: React.ReactNode; cl
   );
 }
 
-export function Card({ children, className, pressed = false }: { children: React.ReactNode; className?: string; pressed?: boolean }) {
+export function Card({ children, className, pressed = false, style }: { children: React.ReactNode; className?: string; pressed?: boolean; style?: React.CSSProperties }) {
   return (
     <div className={cn(
       'bg-clay rounded-clay-xl shadow-clay border border-clay-dark transition-all duration-200',
       pressed && 'shadow-clay-pressed',
       className
-    )}>
+    )} style={style}>
       {children}
     </div>
   );
