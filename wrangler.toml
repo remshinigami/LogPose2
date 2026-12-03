@@ -1,0 +1,12 @@
+name = "logpose"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = ".vercel/output/static"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "logpose-db"
+database_id = ""
+
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "logpose-files"

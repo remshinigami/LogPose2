@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 248 249 250;
+    --foreground: 33 37 41;
+  }
+
+  * {
+    @apply border-clay-dark;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-clay text-clay-dark font-sans antialiased min-h-screen flex flex-col;
+  }
+
+  ::selection {
+    @apply bg-ocean/30 text-ocean;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-clay;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-clay-dark rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ocean/50;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-clay-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-ocean to-ocean-light text-white shadow-clay hover:shadow-clay-deep focus:ring-ocean;
+  }
+
+  .btn-secondary {
+    @apply btn bg-clay-dark text-clay-dark shadow-clay hover:shadow-clay-pressed focus:ring-clay-dark;
+  }
+
+  .btn-danger {
+    @apply btn bg-gradient-to-r from-danger to-danger-light text-white shadow-clay hover:shadow-clay-deep focus:ring-danger;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-clay-dark hover:bg-clay-dark transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply btn bg-gradient-to-r from-tangerine to-tangerine-light text-white shadow-clay hover:shadow-clay-deep focus:ring-tangerine;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-clay-lg bg-clay border border-clay-dark text-clay-dark placeholder-clay-dark/50 focus:outline-none focus:ring-2 focus:ring-ocean focus:border-transparent transition-all duration-200;
+  }
+
+  .input-error {
+    @apply border-danger focus:ring-danger;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-clay-dark mb-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-ocean/10 text-ocean;
+  }
+
+  .badge-accent {
+    @apply badge bg-tangerine/10 text-tangerine;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger/10 text-danger;
+  }
+
+  .badge-success {
+    @apply badge bg-green-500/10 text-green-500;
+  }
+
+  .clay-card {
+    @apply bg-clay rounded-clay-xl shadow-clay border border-clay-dark transition-all duration-200;
+  }
+
+  .clay-card-hover {
+    @apply clay-card hover:shadow-clay-deep hover:-translate-y-0.5;
+  }
+
+  .clay-card-pressed {
+    @apply clay-card shadow-clay-pressed;
+  }
+
+  .clay-input-wrapper {
+    @apply relative;
+  }
+
+  .progress-bar {
+    @apply h-3 bg-clay-dark rounded-full overflow-hidden shadow-clay-pressed;
+  }
+
+  .progress-bar-fill {
+    @apply h-full bg-gradient-to-r from-ocean to-tangerine rounded-full transition-all duration-300 ease-out;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.2s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.2s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

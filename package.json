@@ -1,0 +1,38 @@
+{
+  "name": "logpose",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "wrangler d1 execute logpose-db --local --file=./schema.sql",
+    "db:push": "wrangler d1 execute logpose-db --remote --file=./schema.sql",
+    "cf:dev": "wrangler pages dev .vercel/output/static --compatibility-date=2024-01-01 --binding D1=logpose-db --binding R2=logpose-files",
+    "cf:deploy": "wrangler pages deploy .vercel/output/static --project-name=logpose"
+  },
+  "dependencies": {
+    "next": "15.0.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "@webtorrent/create-torrent": "^2.0.0",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.0",
+    "zod": "^3.23.0",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/bcryptjs": "^2.4.6",
+    "typescript": "^5.6.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "wrangler": "^3.80.0",
+    "@cloudflare/next-on-pages": "^1.13.0"
+  }
+}
