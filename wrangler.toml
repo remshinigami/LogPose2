@@ -5,7 +5,7 @@ pages_build_output_dir = ".vercel/output/static"
 [[d1_databases]]
 binding = "DB"
 database_name = "logpose-db"
-database_id = ""
+database_id = "23e63d1c-213d-4096-8af5-ba69e5b78932"
 
 [[r2_buckets]]
 binding = "R2"
